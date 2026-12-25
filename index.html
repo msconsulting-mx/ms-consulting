@@ -173,7 +173,7 @@
     <p class="sub">Cada área reúne sus soluciones especializadas para cotizar de forma puntual o integral.</p>
 
     <div class="controls">
-      <input type="search" id="buscador" placeholder="Buscar área o servicio (ej. IMSS, RIT, Headhunter, Clin pos)..." />
+      <input type="search" id="buscador" placeholder="Buscar área o servicio (ej. IMSS, RIT, Headhunter, Clin POS)..." />
     </div>
     <div class="controls" id="filtros"></div>
     <div class="areas-stack" id="lista-areas"></div>
@@ -187,21 +187,21 @@
         <p>“Ordenamos contratos, expedientes y procesos de baja en pocas semanas. Nos dio mucha tranquilidad ante revisiones.”</p>
         <div>
           <div class="quote-author">Dirección General (Ejemplo)</div>
-          <div class="quote-role">Empresa comercial · Blindaje Laboral e ISO</div>
+          <div class="quote-role">Empresa comercial · Blindaje Laboral y Gestión Documental</div>
         </div>
       </article>
       <article class="quote-card">
         <p>“El acompañamiento en nómina, IMSS y rotación redujo errores operativos y nos ayudó a tomar decisiones con datos.”</p>
         <div>
           <div class="quote-author">Administración y Finanzas (Ejemplo)</div>
-          <div class="quote-role">Grupo de servicios · Nómina y Diagnóstico</div>
+          <div class="quote-role">Grupo de servicios · Nómina e Inteligencia de Negocio</div>
         </div>
       </article>
       <article class="quote-card">
-        <p>“La capacitación en piso y el control de puntos de venta mejoraron el seguimiento diario de nuestro equipo.”</p>
+        <p>“La capacitación en campo y el control de puntos de venta mejoraron el seguimiento diario de nuestro equipo.”</p>
         <div>
           <div class="quote-author">Gerencia Operativa (Ejemplo)</div>
-          <div class="quote-role">Retail · Capacitación y Software</div>
+          <div class="quote-role">Retail · Arquitectura Organizacional y Tecnología</div>
         </div>
       </article>
     </div>
@@ -213,15 +213,15 @@
     <div class="faq-list">
       <details>
         <summary>¿Cómo solicito una cotización o diagnóstico?</summary>
-        <p>Haz clic en “Cotizar” dentro del servicio o en “Cotizar área” para enviar el alcance de tu empresa por WhatsApp Business.</p>
+        <p>Haz clic en “Solicitar cotización” dentro del servicio o en “Cotizar área” para enviar el alcance de tu empresa por WhatsApp Business.</p>
       </details>
       <details>
         <summary>¿Pueden contratar un solo servicio o un paquete integral?</summary>
-        <p>Sí. Puedes pedir servicios puntuales (como un RIT, acta administrativa o ajuste de nómina) o esquemas continuos como RH Externo (Implant).</p>
+        <p>Sí. Puedes pedir servicios puntuales (como un RIT, acta administrativa o ajuste de nómina) o esquemas continuos como Departamento de RH Externo (In-House).</p>
       </details>
       <details>
-        <summary>¿Qué incluye el área de Software y automatización?</summary>
-        <p>Incluye Clin pos (punto de venta online e instalable), reloj checador online y propuestas a la medida según tu operación.</p>
+        <summary>¿Qué incluye Tecnología y Transformación Digital?</summary>
+        <p>Incluye Clin POS (punto de venta en nube e instalable), control de asistencia biométrico/digital en la nube y automatizaciones a la medida.</p>
       </details>
       <details>
         <summary>¿Trabajan de forma presencial y remota?</summary>
@@ -247,7 +247,29 @@
     };
 
     const AREAS = [
-            {
+      {
+        nombre: "Reclutamiento y Selección",
+        imagen: "reclutamiento.jpg",
+        servicios: [
+          { titulo: "Reclutamiento Express (Operativo / Ventas)" },
+          { titulo: "Reclutamiento Especializado (Mandos Medios)" },
+          { titulo: "Headhunter" }
+        ]
+      },
+      {
+        nombre: "Blindaje Laboral y Legal",
+        imagen: "legal.jpg",
+        servicios: [
+          { titulo: "Firma y Elaboración de Contratos" },
+          { titulo: "Levantamiento de Acta Administrativa" },
+          { titulo: "Baja Segura y Convenio en CECOLEY" },
+          { titulo: "Reglamento Interior de Trabajo (RIT)" },
+          { titulo: "Plantilla de Aviso de Privacidad" },
+          { titulo: "Carpeta de Cumplimiento Básico STPS" },
+          { titulo: "Protección e Información ante la STPS" }
+        ]
+      },
+      {
         nombre: "Estandarización y Gestión Documental",
         imagen: "iso.jpg",
         servicios: [
@@ -314,8 +336,9 @@
     document.getElementById("wa-top").href = waUrl("Hola MS Consulting, me gustaría solicitar información de sus servicios.");
     document.getElementById("wa-footer").href = waUrl("Hola MS Consulting, quiero contactar a su equipo.");
     document.getElementById("wa-footer").textContent = `WhatsApp Business: ${CONFIG.telefonoVisible}`;
-    document.getElementById("mail-link").href = `mailto:${CONFIG.correo}`;
-    document.getElementById("mail-link").textContent = CONFIG.correo;
+    const mailLink = document.getElementById("mail-link");
+    mailLink.href = `mailto:${CONFIG.correo}`;
+    mailLink.textContent = CONFIG.correo;
 
     function renderFiltros() {
       const opciones = ["Todas", ...AREAS.map(a => a.nombre)];
